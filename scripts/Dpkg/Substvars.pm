@@ -31,7 +31,11 @@ package Dpkg::Substvars 2.04;
 use v5.36;
 
 use Dpkg ();
-use Dpkg::Arch qw(get_host_arch);
+use Dpkg::Arch qw(
+    get_host_arch
+    debarch_to_debtuple
+    debarch_to_abiattrs
+);
 use Dpkg::Vendor qw(get_current_vendor);
 use Dpkg::Version;
 use Dpkg::ErrorHandling;
@@ -297,7 +301,18 @@ sub set_arch_substvars {
 
     my $attr = SUBSTVAR_ATTR_USED | SUBSTVAR_ATTR_AUTO;
 
-    $self->set('Arch', get_host_arch(), $attr);
+    my $arch = get_host_arch();
+    my ($abi, $libc, $os, $cpu) = debarch_to_debtuple($arch);
+    my ($bits, $endian) = debarch_to_abiattrs($arch);
+
+    $self->set('Arch', $arch, $attr);
+    $self->set('arch:Name', $arch, $attr);
+    $self->set('arch:Bits', $bits, $attr);
+    $self->set('arch:Endian', $endian, $attr);
+    $self->set('arch:Cpu', $cpu, $attr);
+    $self->set('arch:Os', $os, $attr);
+    $self->set('arch:Libc', $libc, $attr);
+    $self->set('arch:Abi', $abi, $attr);
 }
 
 =item $sv->set_vendor_substvars()

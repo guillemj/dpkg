@@ -15,11 +15,10 @@
 
 use v5.36;
 
-use Test::More tests => 64;
+use Test::More tests => 78;
 use Test::Dpkg qw(:paths);
 
 use Dpkg ();
-use Dpkg::Arch qw(get_host_arch);
 use Dpkg::Control;
 
 use ok 'Dpkg::Substvars';
@@ -72,8 +71,22 @@ is($s->get('dpkg:Version'), $Dpkg::PROGVERSION, 'dpkg version 1');
 
 # Special variables.
 is($s->get('Arch'), undef, 'no arch');
+is($s->get('arch:Name'), undef, 'no arch name');
+is($s->get('arch:Bits'), undef, 'no arch bits');
+is($s->get('arch:Endian'), undef, 'no arch endian');
+is($s->get('arch:Cpu'), undef, 'no arch CPU');
+is($s->get('arch:Os'), undef, 'no arch OS');
+is($s->get('arch:Libc'), undef, 'no arch libc');
+is($s->get('arch:Abi'), undef, 'no arch ABI');
 $s->set_arch_substvars();
-is($s->get('Arch'), get_host_arch(), 'arch');
+is($s->get('Arch'), 'amd64', 'arch');
+is($s->get('arch:Name'), 'amd64', 'arch name');
+is($s->get('arch:Bits'), 64, 'arch bits');
+is($s->get('arch:Endian'), 'little', 'arch endian');
+is($s->get('arch:Cpu'), 'amd64', 'arch CPU');
+is($s->get('arch:Os'), 'linux', 'arch OS');
+is($s->get('arch:Libc'), 'gnu', 'arch libc');
+is($s->get('arch:Abi'), 'base', 'arch ABI');
 
 is($s->get('vendor:Id'), undef, 'no vendor id');
 is($s->get('vendor:Name'), undef, 'no vendor name');
