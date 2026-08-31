@@ -146,7 +146,7 @@ sub can_build {
     return 1;
 }
 
-sub do_build {
+sub impl_build {
     my ($self, $dir) = @_;
     my $diff_ignore_regex = $self->{options}{diff_ignore_regex};
 
@@ -274,7 +274,7 @@ sub do_build {
     }
 }
 
-sub do_extract {
+sub impl_extract {
     my ($self, $newdirectory) = @_;
     my $fields = $self->{fields};
 

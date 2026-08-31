@@ -218,7 +218,7 @@ sub prepare_build {
     $self->{diff_options}{diff_ignore_func} = $func;
 }
 
-sub do_build {
+sub impl_build {
     my ($self, $dir) = @_;
 
     my $quilt = $self->_build_quilt_object($dir);
@@ -234,7 +234,7 @@ sub do_build {
         }
     }
 
-    $self->SUPER::do_build($dir);
+    $self->SUPER::impl_build($dir);
 }
 
 sub after_build {

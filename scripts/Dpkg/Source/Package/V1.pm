@@ -175,7 +175,7 @@ sub parse_cmdline_option {
     return 0;
 }
 
-sub do_extract {
+sub impl_extract {
     my ($self, $newdirectory) = @_;
     my $sourcestyle = $self->{options}{sourcestyle};
     my $fields = $self->{fields};
@@ -228,7 +228,7 @@ sub do_extract {
     }
 
     if ($native) {
-        Dpkg::Source::Package::V3::Native::do_extract($self, $newdirectory);
+        Dpkg::Source::Package::V3::Native::impl_extract($self, $newdirectory);
     } else {
         my $expectprefix = $newdirectory;
         $expectprefix .= '.orig';
@@ -314,7 +314,7 @@ sub can_build {
     return 1;
 }
 
-sub do_build {
+sub impl_build {
     my ($self, $dir) = @_;
     my $sourcestyle = $self->{options}{sourcestyle};
     my @argv = @{$self->{options}{ARGV}};
@@ -456,7 +456,7 @@ sub do_build {
     if ($sourcestyle eq 'n') {
         # Initialize ARGV to ensure we have no error.
         $self->{options}{ARGV} = [];
-        Dpkg::Source::Package::V3::Native::do_build($self, $dir);
+        Dpkg::Source::Package::V3::Native::impl_build($self, $dir);
     } elsif ($sourcestyle =~ m/[urUR]/) {
         if (stat($tarname)) {
             unless ($sourcestyle =~ m/[UR]/) {

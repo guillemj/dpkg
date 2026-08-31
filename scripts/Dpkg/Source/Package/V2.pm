@@ -172,7 +172,7 @@ sub parse_cmdline_option {
     return 0;
 }
 
-sub do_extract {
+sub impl_extract {
     my ($self, $newdirectory) = @_;
     my $fields = $self->{fields};
 
@@ -583,7 +583,7 @@ sub _generate_patch {
     return $tmpdiff;
 }
 
-sub do_build {
+sub impl_build {
     my ($self, $dir) = @_;
     my @argv = @{$self->{options}{ARGV}};
     if (scalar(@argv)) {
@@ -775,7 +775,7 @@ sub _is_bad_patch_name {
     return 0;
 }
 
-sub do_commit {
+sub impl_commit {
     my ($self, $dir) = @_;
     my ($patch_name, $tmpdiff) = @{$self->{options}{ARGV}};
 

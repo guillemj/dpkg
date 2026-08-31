@@ -94,7 +94,7 @@ sub can_build {
     return 1;
 }
 
-sub do_build {
+sub impl_build {
     my ($self, $dir) = @_;
     my @argv = @{$self->{options}{ARGV}};
     # TODO: warn here?
@@ -186,7 +186,7 @@ sub do_build {
 }
 
 # Called after a tarball is unpacked, to check out the working copy.
-sub do_extract {
+sub impl_extract {
     my ($self, $newdirectory) = @_;
     my $fields = $self->{fields};
 

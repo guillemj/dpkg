@@ -51,7 +51,7 @@ sub CURRENT_MINOR_VERSION {
     '0';
 }
 
-sub do_extract {
+sub impl_extract {
     my ($self, $newdirectory) = @_;
     my $sourcestyle = $self->{options}{sourcestyle};
     my $fields = $self->{fields};
@@ -105,7 +105,7 @@ sub can_build {
     return 1;
 }
 
-sub do_build {
+sub impl_build {
     my ($self, $dir) = @_;
     my @tar_ignore = map { "--exclude=$_" } @{$self->{options}{tar_ignore}};
     my @argv = @{$self->{options}{ARGV}};

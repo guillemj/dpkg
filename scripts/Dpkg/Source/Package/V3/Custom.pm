@@ -61,7 +61,7 @@ sub parse_cmdline_option {
     }
     return 0;
 }
-sub do_extract {
+sub impl_extract {
     error(g_("Format '3.0 (custom)' is only used to create source packages"));
 }
 
@@ -73,7 +73,7 @@ sub can_build {
     return 1;
 }
 
-sub do_build {
+sub impl_build {
     my ($self, $dir) = @_;
     # Update real target format.
     my $format = $self->{options}{target_format};

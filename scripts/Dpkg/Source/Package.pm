@@ -632,7 +632,7 @@ sub extract {
     }
 
     # Try extract.
-    $self->do_extract($newdirectory);
+    $self->impl_extract($newdirectory);
 
     # Check for directory traversals.
     if (not $self->{options}{skip_debianization} and not $self->{no_check}) {
@@ -655,7 +655,7 @@ sub extract {
     }
 }
 
-sub do_extract {
+sub impl_extract {
     croak 'Dpkg::Source::Package does not know how to unpack a ' .
           'source package; use one of the subclasses';
 }
@@ -669,14 +669,14 @@ sub before_build {
 sub build {
     my ($self, @args) = @_;
 
-    $self->do_build(@args);
+    $self->impl_build(@args);
 }
 
 sub after_build {
     my ($self, $dir) = @_;
 }
 
-sub do_build {
+sub impl_build {
     croak 'Dpkg::Source::Package does not know how to build a ' .
           'source package; use one of the subclasses';
 }
@@ -701,10 +701,10 @@ sub add_file {
 sub commit {
     my ($self, @args) = @_;
 
-    $self->do_commit(@args);
+    $self->impl_commit(@args);
 }
 
-sub do_commit {
+sub impl_commit {
     my ($self, $dir) = @_;
     info(g_("'%s' is not supported by the source format '%s'"),
          'dpkg-source --commit', $self->{fields}{'Format'});
