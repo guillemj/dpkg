@@ -2502,7 +2502,7 @@ pid_is_running(pid_t pid)
 #endif
 
 static enum status_code
-pid_check(pid_t pid)
+check_pid(pid_t pid)
 {
 	if (execname && !pid_is_exec(pid, &exec_stat))
 		return STATUS_DEAD;
@@ -2525,13 +2525,13 @@ pid_check(pid_t pid)
 
 /* TODO: Refactor to reduce nesting levels. */
 static enum status_code
-do_pidfile(const char *name)
+check_pidfile(const char *name)
 {
 	FILE *f;
 	static pid_t pid = 0;
 
 	if (pid)
-		return pid_check(pid);
+		return check_pid(pid);
 
 	f = fopen(name, "r");
 	if (f) {
@@ -2563,7 +2563,7 @@ do_pidfile(const char *name)
 		}
 
 		if (fscanf(f, "%d", &pid) == 1)
-			pid_status = pid_check(pid);
+			pid_status = check_pid(pid);
 		else
 			pid_status = STATUS_UNKNOWN;
 		fclose(f);
@@ -2580,7 +2580,7 @@ do_pidfile(const char *name)
 
 #if defined(OS_Linux) || defined(OS_Solaris) || defined(OS_AIX)
 static enum status_code
-do_procinit(void)
+check_procs(void)
 {
 	DIR *procdir;
 	struct dirent *entry;
@@ -2600,7 +2600,7 @@ do_procinit(void)
 			continue;
 		foundany++;
 
-		pid_status = pid_check(pid);
+		pid_status = check_pid(pid);
 		if (pid_status < prog_status)
 			prog_status = pid_status;
 	}
@@ -2614,13 +2614,13 @@ do_procinit(void)
 static int
 check_proc_stat(struct proc_stat *ps)
 {
-	pid_check(proc_stat_pid(ps));
+	check_pid(proc_stat_pid(ps));
 
 	return 0;
 }
 
 static enum status_code
-do_procinit(void)
+check_procs(void)
 {
 	if (!procset)
 		init_procset();
@@ -2634,7 +2634,7 @@ do_procinit(void)
 }
 #elif defined(OS_Darwin)
 static enum status_code
-do_procinit(void)
+check_procs(void)
 {
 	pid_t *pid_buf;
 	int i, npids, pid_bufsize;
@@ -2656,7 +2656,7 @@ do_procinit(void)
 	for (i = 0; i < npids; i++) {
 		enum status_code pid_status;
 
-		pid_status = pid_check(pid_buf[i]);
+		pid_status = check_pid(pid_buf[i]);
 		if (pid_status < prog_status)
 			prog_status = pid_status;
 	}
@@ -2667,7 +2667,7 @@ do_procinit(void)
 }
 #elif defined(OS_HPUX)
 static enum status_code
-do_procinit(void)
+check_procs(void)
 {
 	struct pst_status pst[10];
 	int i, count;
@@ -2678,7 +2678,7 @@ do_procinit(void)
 		for (i = 0; i < count; i++) {
 			enum status_code pid_status;
 
-			pid_status = pid_check(pst[i].pst_pid);
+			pid_status = check_pid(pst[i].pst_pid);
 			if (pid_status < prog_status)
 				prog_status = pid_status;
 		}
@@ -2689,7 +2689,7 @@ do_procinit(void)
 }
 #elif defined(OS_FreeBSD)
 static enum status_code
-do_procinit(void)
+check_procs(void)
 {
 	struct kinfo_proc *kp;
 	int rc, mib[3];
@@ -2718,7 +2718,7 @@ do_procinit(void)
 	for (i = 0; i < nentries; i++) {
 		enum status_code pid_status;
 
-		pid_status = pid_check(kp[i].ki_pid);
+		pid_status = check_pid(kp[i].ki_pid);
 		if (pid_status < prog_status)
 			prog_status = pid_status;
 	}
@@ -2729,7 +2729,7 @@ do_procinit(void)
 }
 #elif defined(HAVE_KVM_H)
 static enum status_code
-do_procinit(void)
+check_procs(void)
 {
 	kvm_t *kd;
 	int nentries, i;
@@ -2753,7 +2753,7 @@ do_procinit(void)
 		pid = kp[i].kp_proc.p_pid;
 #endif
 
-		pid_status = pid_check(pid);
+		pid_status = check_pid(pid);
 		if (pid_status < prog_status)
 			prog_status = pid_status;
 	}
@@ -2770,11 +2770,11 @@ do_findprocs(void)
 	pid_list_free(&found);
 
 	if (match_pid > 0)
-		return pid_check(match_pid);
+		return check_pid(match_pid);
 	else if (pidfile)
-		return do_pidfile(pidfile);
+		return check_pidfile(pidfile);
 	else
-		return do_procinit();
+		return check_procs();
 }
 
 /* TODO: Refactor to reduce nesting levels. */
