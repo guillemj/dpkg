@@ -2904,7 +2904,7 @@ struct stop_context {
 };
 
 static void
-do_stop(struct stop_context *ctx, int sig_num)
+stop_procs(struct stop_context *ctx, int sig_num)
 {
 	struct pid_list *p;
 
@@ -2935,7 +2935,7 @@ do_stop(struct stop_context *ctx, int sig_num)
 }
 
 static void
-do_stop_summary(struct stop_context *ctx)
+stop_procs_summary(struct stop_context *ctx)
 {
 	struct pid_list *p;
 
@@ -2986,7 +2986,7 @@ set_what_stop(const char *format, ...)
  * about system performance).
  */
 static bool
-do_stop_timeout(struct stop_context *ctx, int timeout)
+stop_procs_timeout(struct stop_context *ctx, int timeout)
 {
 	struct timespec stopat, before, after, interval, maxinterval;
 	int ratio;
@@ -3001,7 +3001,7 @@ do_stop_timeout(struct stop_context *ctx, int timeout)
 		if (timespec_cmp(&before, &stopat, >))
 			return false;
 
-		do_stop(ctx, 0);
+		stop_procs(ctx, 0);
 		if (ctx->n_killed == 0)
 			return true;
 
@@ -3076,8 +3076,8 @@ run_stop_schedule(void)
 		BUG("no match option, please report");
 
 	if (schedule == NULL) {
-		do_stop(&ctx, signal_nr);
-		do_stop_summary(&ctx);
+		stop_procs(&ctx, signal_nr);
+		stop_procs_summary(&ctx);
 		if (ctx.n_notkilled > 0)
 			info("%d pids were not killed\n", ctx.n_notkilled);
 		if (ctx.n_killed)
@@ -3096,8 +3096,8 @@ run_stop_schedule(void)
 			position = value;
 			goto reposition;
 		case sched_signal:
-			do_stop(&ctx, value);
-			do_stop_summary(&ctx);
+			stop_procs(&ctx, value);
+			stop_procs_summary(&ctx);
 			ctx.retry_nr++;
 			if (ctx.n_killed == 0)
 				return finish_stop_schedule(&ctx);
@@ -3105,7 +3105,7 @@ run_stop_schedule(void)
 				ctx.anykilled = true;
 			continue;
 		case sched_timeout:
-			if (do_stop_timeout(&ctx, value))
+			if (stop_procs_timeout(&ctx, value))
 				return finish_stop_schedule(&ctx);
 			else
 				continue;
