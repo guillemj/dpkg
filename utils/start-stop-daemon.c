@@ -1165,7 +1165,7 @@ usage(void)
 }
 
 static void
-do_version(void)
+cmd_version(void)
 {
 	printf("%s %s for Debian\n", PROGNAME, VERSION);
 	printf("\n");
@@ -1542,7 +1542,7 @@ parse_options(int argc, char * const *argv)
 			set_action(ACTION_PIDOF);
 			break;
 		case 'V':  /* --version */
-			do_version();
+			cmd_version();
 			exit(0);
 		case 'a':  /* --startas <pathname> */
 			startas = optarg;
@@ -2765,7 +2765,7 @@ check_procs(void)
 #endif
 
 static enum status_code
-do_findprocs(void)
+cmd_find_procs(void)
 {
 	pid_list_free(&found);
 
@@ -2779,7 +2779,7 @@ do_findprocs(void)
 
 /* TODO: Refactor to reduce nesting levels. */
 static int
-do_start(int argc, char **argv)
+cmd_start(int argc, char **argv)
 {
 	int devnull_fd = -1;
 	int output_fd = -1;
@@ -2790,7 +2790,7 @@ do_start(int argc, char **argv)
 	 * to get timely output. */
 	setvbuf(stdout, NULL, _IOLBF, 0);
 
-	do_findprocs();
+	cmd_find_procs();
 
 	if (found) {
 		info("%s already running.\n", execname ? execname : "process");
@@ -2908,7 +2908,7 @@ stop_procs(struct stop_context *ctx, int sig_num)
 {
 	struct pid_list *p;
 
-	do_findprocs();
+	cmd_find_procs();
 
 	ctx->n_killed = 0;
 	ctx->n_notkilled = 0;
@@ -3048,7 +3048,7 @@ finish_stop_schedule(struct stop_context *ctx)
 }
 
 static int
-run_stop_schedule(void)
+cmd_stop_schedule(void)
 {
 	struct stop_context ctx = { 0 };
 	int position, value;
@@ -3134,12 +3134,12 @@ main(int argc, char **argv)
 
 	switch (action) {
 	case ACTION_START:
-		return do_start(argc, argv);
+		return cmd_start(argc, argv);
 	case ACTION_STOP:
-		return run_stop_schedule();
+		return cmd_stop_schedule();
 	case ACTION_STATUS:
 	case ACTION_PIDOF:
-		return do_findprocs();
+		return cmd_find_procs();
 	default:
 		BUG("unknown action[%d]", action);
 	}
