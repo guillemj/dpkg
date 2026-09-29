@@ -62,6 +62,7 @@ use Dpkg ();
 use Dpkg::ErrorHandling;
 use Dpkg::Gettext;
 use Dpkg::BuildEnv;
+use Dpkg::Control::Types;
 use Dpkg::Control::HashCore;
 
 my $origins = "$Dpkg::CONFDIR/origins";
@@ -103,7 +104,9 @@ sub get_vendor_info {
 
     my $file = get_vendor_file($vendor);
     return unless $file;
-    my $fields = Dpkg::Control::HashCore->new();
+    my $fields = Dpkg::Control::HashCore->new(
+        type => CTRL_FILE_VENDOR,
+    );
     $fields->load($file, compression => 0) or error(g_('%s is empty'), $file);
     $VENDOR_CACHE{$vendor_key} = $fields;
     return $fields;
