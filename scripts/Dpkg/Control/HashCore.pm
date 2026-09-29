@@ -48,6 +48,7 @@ use v5.36;
 
 use Dpkg::Gettext;
 use Dpkg::ErrorHandling;
+use Dpkg::Control::Types;
 use Dpkg::Control::FieldsCore;
 use Dpkg::Control::HashCore::Tie;
 
@@ -120,6 +121,7 @@ sub new {
     # Object is a scalar reference and not a hash ref to avoid
     # infinite recursion due to overloading hash-dereferencing.
     my $self = \{
+        type => CTRL_UNKNOWN,
         in_order => [],
         out_order => [],
         is_pgp_signed => 0,
