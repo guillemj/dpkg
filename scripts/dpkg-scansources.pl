@@ -255,7 +255,7 @@ sub process_dsc {
     # Get checksums.
     my $checksums = Dpkg::Checksums->new();
     $checksums->add_from_file($file, key => $basename);
-    $checksums->add_from_control($fields, use_files_for_md5 => 1);
+    $checksums->add_from_control($fields);
 
     my $source = $fields->{Source};
     my @binary = split /\s*,\s*/, $fields->{Binary} // '';
@@ -309,7 +309,7 @@ sub process_dsc {
     # A directory field will be inserted just before the files field.
     $fields->{Directory} = $dir;
 
-    $checksums->export_to_control($fields, use_files_for_md5 => 1);
+    $checksums->export_to_control($fields);
 
     push @sources, $fields;
 }

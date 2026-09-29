@@ -29,7 +29,7 @@ about supported checksums.
 
 =cut
 
-package Dpkg::Checksums 1.04;
+package Dpkg::Checksums 1.05;
 
 use v5.36;
 
@@ -44,6 +44,7 @@ use Digest;
 
 use Dpkg::Gettext;
 use Dpkg::ErrorHandling;
+use Dpkg::Control::Types;
 
 =head1 FUNCTIONS
 
@@ -270,7 +271,10 @@ sub add_from_string {
 
 Read checksums from Checksums-* fields stored in the L<Dpkg::Control> object
 $control. It uses $self->add_from_string() on the field values to do the
-actual work. The default field used is B<Checksums-Md5>.
+actual work.
+
+For MD5, the field name used depends on the $control object type. For
+CTRL_DSC and CTRL_REPO_SRC it B<Files>, otherwise it is B<Checksums-Md5>.
 
 Options:
 
@@ -278,7 +282,10 @@ Options:
 
 =item B<use_files_for_md5>
 
-Set to true to use the B<Files> field instead of B<Checksums-Md5>.
+Set to true to forcibly use the B<Files> field instead of B<Checksums-Md5>.
+
+Deprecated since dpkg 1.23.13, as it is now automatically determined via
+the L<Dpkg::Control> type (if different from CTRL_UNKNOWN).
 
 Defaults to false.
 
@@ -288,7 +295,18 @@ Defaults to false.
 
 sub add_from_control {
     my ($self, $control, %opts) = @_;
-    $opts{use_files_for_md5} //= 0;
+
+    my $type = $control->get_type() // CTRL_UNKNOWN;
+    if ($type == CTRL_UNKNOWN && defined $opts{use_files_for_md5}) {
+        warnings::warnif('deprecated',
+            'Dpkg::Checksums use_files_for_md5 option is deprecated, ' .
+            'set an explicit Dpkg::Control type instead (or in addition)');
+    } elsif ($type == CTRL_DSC || $type == CTRL_REPO_SRC) {
+        $opts{use_files_for_md5} = 1;
+    } else {
+        $opts{use_files_for_md5} = 0;
+    }
+
     foreach my $alg (checksums_get_list()) {
         my $key = "Checksums-$alg";
         $key = 'Files' if ($opts{use_files_for_md5} and $alg eq 'md5');
@@ -410,13 +428,19 @@ sub export_to_string {
 Export the checksums in the Checksums-* fields of the L<Dpkg::Control>
 $control object.
 
+For MD5, the field name used depends on the $control object type. For
+CTRL_DSC and CTRL_REPO_SRC it is B<Files>, otherwise it is B<Checksums-Md5>.
+
 Options:
 
 =over
 
 =item B<use_files_for_md5>
 
-Set to true to use the B<Files> field instead of B<Checksums-Md5>.
+Set to true to forcibly use the B<Files> field instead of B<Checksums-Md5>.
+
+Deprecated since dpkg 1.23.13, as it is now automatically determined via
+the L<Dpkg::Control> type (if different from CTRL_UNKNOWN).
 
 Defaults to false.
 
@@ -426,7 +450,18 @@ Defaults to false.
 
 sub export_to_control {
     my ($self, $control, %opts) = @_;
-    $opts{use_files_for_md5} //= 0;
+
+    my $type = $control->get_type() // CTRL_UNKNOWN;
+    if ($type == CTRL_UNKNOWN && defined $opts{use_files_for_md5}) {
+        warnings::warnif('deprecated',
+            'Dpkg::Checksums use_files_for_md5 option is deprecated, ' .
+            'set an explicit Dpkg::Control type instead (or in addition)');
+    } elsif ($type == CTRL_DSC || $type == CTRL_REPO_SRC) {
+        $opts{use_files_for_md5} = 1;
+    } else {
+        $opts{use_files_for_md5} = 0;
+    }
+
     foreach my $alg (checksums_get_list()) {
         my $key = "Checksums-$alg";
         $key = 'Files' if ($opts{use_files_for_md5} and $alg eq 'md5');
@@ -437,6 +472,11 @@ sub export_to_control {
 =back
 
 =head1 CHANGES
+
+=head2 Version 1.05 (dpkg 1.23.13)
+
+Deprecate options: 'use_files_for_md5' in $ck->add_from_control() and
+$ck->export_to_control().
 
 =head2 Version 1.04 (dpkg 1.20.0)
 

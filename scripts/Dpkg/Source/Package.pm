@@ -330,7 +330,7 @@ sub initialize {
         }
     }
 
-    $self->{checksums}->add_from_control($fields, use_files_for_md5 => 1);
+    $self->{checksums}->add_from_control($fields);
 
     $self->upgrade_object_type(0);
 }
@@ -720,9 +720,7 @@ sub add_file {
         croak "tried to add file '$fn' twice";
     }
     $self->{checksums}->add_from_file($filename, key => $fn);
-    $self->{checksums}->export_to_control($self->{fields},
-        use_files_for_md5 => 1,
-    );
+    $self->{checksums}->export_to_control($self->{fields});
 }
 
 sub commit {

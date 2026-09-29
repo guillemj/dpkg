@@ -368,7 +368,7 @@ if (build_has_any(BUILD_SOURCE)) {
     my $dsc_fields = Dpkg::Control->new(type => CTRL_DSC);
     $dsc_fields->load($dsc_pathname) or error(g_('%s is empty'), $dsc_pathname);
     $checksums->add_from_file($dsc_pathname, key => $dsc);
-    $checksums->add_from_control($dsc_fields, use_files_for_md5 => 1);
+    $checksums->add_from_control($dsc_fields);
 
     # Compare upstream version to previous upstream version to decide if
     # the .orig tarballs must be included.
