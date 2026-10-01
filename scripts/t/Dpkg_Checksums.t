@@ -18,6 +18,8 @@ use v5.36;
 use Test::More tests => 59;
 use Test::Dpkg qw(:paths);
 
+use Dpkg::Control;
+
 use ok 'Dpkg::Checksums';
 
 my $datadir = test_get_data_path();
@@ -124,7 +126,7 @@ $ck->remove_file('data-2');
 ok(! $ck->has_file('data-2'), 'Remove file is not present');
 
 # Check add_from_control().
-my $ctrl;
+my $ctrl = Dpkg::Control->new();
 foreach my $f (@data) {
     next if $f->{file} ne 'data-2';
     foreach my $alg (keys %{$f->{sums}}) {
@@ -137,7 +139,7 @@ test_checksums($ck);
 
 # Check export_to_control().
 
-my $ctrl_export = {};
+my $ctrl_export = Dpkg::Control->new();
 $ck->export_to_control($ctrl_export);
 
 foreach my $alg (keys %str_checksum) {
