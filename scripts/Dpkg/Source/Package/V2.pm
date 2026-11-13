@@ -243,10 +243,8 @@ sub do_extract {
     my @tar_options = (
         '--anchored',
         '--no-wildcards-match-slash',
-        '--exclude',
-        '*/.pc',
-        '--exclude',
-        '.pc',
+        '--exclude', '*/.pc',
+        '--exclude', '.pc',
     );
     $tar->extract($newdirectory,
         options => \@tar_options,
