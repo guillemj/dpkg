@@ -119,6 +119,7 @@ my @metafields = qw(
     Suggested-by
     Spotted-by
     Naming-by
+    Fixes
     Ref
 );
 
@@ -135,6 +136,7 @@ my %metafield = (
     'Spotted-by' => 'Spotted by',
     'Naming-by' => 'Naming by',
     'Thanks-to' => 'Thanks to',
+    'Fixes' => 'Fixes',
     'Ref' => 'See',
 );
 
@@ -262,6 +264,10 @@ foreach my $groupname (@groups) {
             # Metafields.
             if ($commit->{Author} ne $commit->{Committer}) {
                 $commit->{'Thanks-to'} = "$commit->{Author} <$commit->{AuthorEmail}>";
+            }
+            if (exists $commit->{Fixes} && $commit->{Fixes} !~ m{CVE-}) {
+                # We are only interested in Fixes for CVEs.
+                delete $commit->{Fixes};
             }
             foreach my $metafield (@metafields) {
                 next unless exists $commit->{$metafield};
