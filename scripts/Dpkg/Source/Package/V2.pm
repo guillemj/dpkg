@@ -75,7 +75,6 @@ sub init_options {
     $self->{options}{skip_debianization} //= 0;
     $self->{options}{create_empty_orig} //= 0;
     $self->{options}{auto_commit} //= 0;
-    $self->{options}{ignore_bad_version} //= 0;
 }
 
 my @module_cmdline = (

@@ -29,7 +29,7 @@ is the one that supports the extraction of the source package.
 
 =cut
 
-package Dpkg::Source::Package 2.04;
+package Dpkg::Source::Package 2.05;
 
 use v5.36;
 
@@ -184,6 +184,10 @@ A hash ref which supports the following source package format options:
 
 =over 8
 
+=item B<ignore_bad_version>
+
+If set to 1, do not error on invalid source package versions.
+
 =item B<skip_debianization>
 
 If set to 1, do not apply Debian changes on the extracted source package.
@@ -288,6 +292,7 @@ sub init_options {
     $self->{options}{skip_patches} //= 0;
 
     # Set default validation checks.
+    $self->{options}{ignore_bad_version} //= 0;
     $self->{options}{certs} //= [];
     $self->{options}{use_vendor_certs} //= 1;
     $self->{options}{require_valid_signature} //= 0;
@@ -747,6 +752,10 @@ sub write_dsc {
 =back
 
 =head1 CHANGES
+
+=head2 Version 2.05 (dpkg 1.23.13)
+
+New options: ignore_bad_version in new().
 
 =head2 Version 2.04 (dpkg 1.23.0)
 
