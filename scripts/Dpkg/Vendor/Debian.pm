@@ -373,7 +373,7 @@ sub set_build_features {
 
     # Mask features that are not available on certain architectures.
     if (none { $os eq $_ } qw(linux hurd) or
-        any { $cpu eq $_ } qw(alpha hppa ia64 m68k sh4 x32)) {
+        any { $arch eq $_ } qw(alpha hppa ia64 m68k sh4 x32)) {
         # Disabled on non-(linux/hurd).
         # Disabled on alpha, hppa, ia64, m68k, sh4, x32.
         $use_feature{hardening}{pie} = 0;
