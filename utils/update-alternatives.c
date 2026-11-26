@@ -560,6 +560,20 @@ xrename(const char *src, const char *dst)
 		syserr(_("cannot install '%s' as '%s'"), src, dst);
 }
 
+static void
+xsymlink(const char *filename, const char *linkname)
+{
+	if (symlink(filename, linkname))
+		syserr(_("cannot create symbolic link '%s'"), linkname);
+}
+
+static void
+xunlink(const char *path)
+{
+	if (unlink(path) < 0 && errno != ENOENT)
+		syserr(_("cannot remove '%s'"), path);
+}
+
 static void LIBCOMPAT_ATTR_PRINTF(1)
 xunlink_fmt(const char *fmt, ...)
 {
@@ -570,8 +584,7 @@ xunlink_fmt(const char *fmt, ...)
 	path = xvasprintf(fmt, args);
 	va_end(args);
 
-	if (unlink(path) < 0 && errno != ENOENT)
-		syserr(_("cannot remove '%s'"), path);
+	xunlink(path);
 
 	free(path);
 }
@@ -795,11 +808,8 @@ fsys_symlink(const char *filename, const char *linkname)
 
 	root_linkname = fsys_get_path(linkname);
 
-	if (unlink(root_linkname) < 0 && errno != ENOENT)
-		syserr(_("cannot remove '%s'"), root_linkname);
-
-	if (symlink(filename, root_linkname))
-		syserr(_("cannot create symbolic link '%s'"), root_linkname);
+	xunlink(root_linkname);
+	xsymlink(filename, root_linkname);
 
 	free(root_linkname);
 }
@@ -826,8 +836,7 @@ fsys_rm(const char *filename)
 
 	root_filename = fsys_get_path(filename);
 
-	if (unlink(root_filename) < 0 && errno != ENOENT)
-		syserr(_("cannot remove '%s'"), root_filename);
+	xunlink(root_filename);
 
 	free(root_filename);
 }
