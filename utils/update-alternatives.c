@@ -820,16 +820,16 @@ fsys_mv(const char *src, const char *dst)
 }
 
 static void
-fsys_rm(const char *f)
+fsys_rm(const char *filename)
 {
-	char *root_f;
+	char *root_filename;
 
-	root_f = fsys_get_path(f);
+	root_filename = fsys_get_path(filename);
 
-	if (unlink(root_f) < 0 && errno != ENOENT)
-		syserr(_("cannot remove '%s'"), root_f);
+	if (unlink(root_filename) < 0 && errno != ENOENT)
+		syserr(_("cannot remove '%s'"), root_filename);
 
-	free(root_f);
+	free(root_filename);
 }
 
 static void LIBCOMPAT_ATTR_PRINTF(1)
