@@ -108,6 +108,7 @@ static FILE *fh_log = NULL;
 static int opt_skip_auto = 0;
 static int opt_verbose = OUTPUT_NORMAL;
 static int opt_force = 0;
+static int opt_act = 1;
 
 /*
  * Functions.
@@ -241,6 +242,10 @@ usage(void)
 
 	printf(_(
 "Options:\n"
+	));
+	print_option(_(
+"      --no-act\n"
+"          Print what would be done, but perform no action.\n"
 	));
 	print_option(_(
 "      --skip-auto\n"
@@ -556,6 +561,11 @@ rename_mv(const char *src, const char *dst)
 static void
 xrename(const char *src, const char *dst)
 {
+	if (!opt_act) {
+		verbose(_("would rename %s to %s"), src, dst);
+		return;
+	}
+
 	if (!rename_mv(src, dst))
 		syserr(_("cannot install '%s' as '%s'"), src, dst);
 }
@@ -563,6 +573,12 @@ xrename(const char *src, const char *dst)
 static void
 xsymlink(const char *filename, const char *linkname)
 {
+	if (!opt_act) {
+		verbose(_("would create symbolic link %s to %s"),
+		        linkname,filename);
+		return;
+	}
+
 	if (symlink(filename, linkname))
 		syserr(_("cannot create symbolic link '%s'"), linkname);
 }
@@ -570,6 +586,11 @@ xsymlink(const char *filename, const char *linkname)
 static void
 xunlink(const char *path)
 {
+	if (!opt_act) {
+		verbose(_("would remove %s"), path);
+		return;
+	}
+
 	if (unlink(path) < 0 && errno != ENOENT)
 		syserr(_("cannot remove '%s'"), path);
 }
@@ -608,6 +629,11 @@ static int
 make_path(const char *pathname, mode_t mode)
 {
 	char *dirname, *slash;
+
+	if (!opt_act) {
+		verbose(_("would create directory %s"), pathname);
+		return 1;
+	}
 
 	dirname = xstrdup(pathname);
 
@@ -835,7 +861,6 @@ fsys_rm(const char *filename)
 	char *root_filename;
 
 	root_filename = fsys_get_path(filename);
-
 	xunlink(root_filename);
 
 	free(root_filename);
@@ -3112,6 +3137,8 @@ main(int argc, char **argv)
 		} else if (strcmp("--version", argv[i]) == 0) {
 			version();
 			exit(0);
+		} else if (strcmp("--no-act", argv[i]) == 0) {
+			opt_act = 0;
 		} else if (strcmp("--quiet", argv[i]) == 0) {
 			opt_verbose = OUTPUT_QUIET;
 		} else if (strcmp("--verbose", argv[i]) == 0) {
