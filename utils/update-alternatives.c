@@ -561,7 +561,7 @@ xrename(const char *src, const char *dst)
 }
 
 static void LIBCOMPAT_ATTR_PRINTF(1)
-xunlink_args(const char *fmt, ...)
+xunlink_fmt(const char *fmt, ...)
 {
 	va_list args;
 	char *path;
@@ -833,7 +833,7 @@ fsys_rm(const char *f)
 }
 
 static void LIBCOMPAT_ATTR_PRINTF(1)
-fsys_rm_args(const char *fmt, ...)
+fsys_rm_fmt(const char *fmt, ...)
 {
 	va_list args;
 	char *path;
@@ -2234,23 +2234,23 @@ alternative_remove_files(struct alternative *a)
 {
 	struct slave_link *sl;
 
-	fsys_rm_args("%s" ALT_TMP_EXT, a->master_link);
+	fsys_rm_fmt("%s" ALT_TMP_EXT, a->master_link);
 	if (alternative_path_can_remove(a->master_link))
 		fsys_rm(a->master_link);
 
-	fsys_rm_args("%s/%s" ALT_TMP_EXT, altdir, a->master_name);
-	fsys_rm_args("%s/%s", altdir, a->master_name);
+	fsys_rm_fmt("%s/%s" ALT_TMP_EXT, altdir, a->master_name);
+	fsys_rm_fmt("%s/%s", altdir, a->master_name);
 
 	for (sl = a->slaves; sl; sl = sl->next) {
-		fsys_rm_args("%s" ALT_TMP_EXT, sl->link);
+		fsys_rm_fmt("%s" ALT_TMP_EXT, sl->link);
 		if (alternative_path_can_remove(sl->link))
 			fsys_rm(sl->link);
 
-		fsys_rm_args("%s/%s" ALT_TMP_EXT, altdir, sl->name);
-		fsys_rm_args("%s/%s", altdir, sl->name);
+		fsys_rm_fmt("%s/%s" ALT_TMP_EXT, altdir, sl->name);
+		fsys_rm_fmt("%s/%s", altdir, sl->name);
 	}
 	/* Drop admin file */
-	xunlink_args("%s/%s", admdir, a->master_name);
+	xunlink_fmt("%s/%s", admdir, a->master_name);
 }
 
 static char *
