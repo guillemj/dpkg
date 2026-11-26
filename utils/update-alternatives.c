@@ -2004,8 +2004,8 @@ alternative_select_choice(struct alternative *a)
 	for (;;) {
 		int idx;
 
-		pr(P_("There is %d choice for the alternative %s (providing %s).",
-		      "There are %d choices for the alternative %s (providing %s).",
+		pr(P_("There is %d manual choice for the alternative %s (providing %s).",
+		      "There are %d manual choices for the alternative %s (providing %s).",
 		      n_choices), n_choices, a->master_name, a->master_link);
 		printf("\n");
 
