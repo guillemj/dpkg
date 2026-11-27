@@ -105,7 +105,7 @@ addtopartlist(struct partinfo **partlist,
 }
 
 int
-do_join(const char *const *argv)
+cmd_join(const char *const *argv)
 {
 	const char *thisarg;
 	struct partqueue *queue = NULL;

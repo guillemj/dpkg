@@ -618,7 +618,7 @@ parse_timestamp(const char *value)
  * Overly complex function that builds a .deb file.
  */
 int
-do_build(const char *const *argv)
+cmd_build(const char *const *argv)
 {
 	struct compress_params control_compress_params;
 	struct tar_pack_options tar_options;

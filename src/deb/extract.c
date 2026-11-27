@@ -404,7 +404,7 @@ extracthalf(const char *debar, const char *dir,
 }
 
 int
-do_ctrltarfile(const char *const *argv)
+cmd_ctrltarfile(const char *const *argv)
 {
 	const char *debar;
 
@@ -422,7 +422,7 @@ do_ctrltarfile(const char *const *argv)
 }
 
 int
-do_fsystarfile(const char *const *argv)
+cmd_fsystarfile(const char *const *argv)
 {
 	const char *debar;
 
@@ -439,7 +439,7 @@ do_fsystarfile(const char *const *argv)
 }
 
 int
-do_control(const char *const *argv)
+cmd_control(const char *const *argv)
 {
 	const char *debar, *dir;
 
@@ -461,7 +461,7 @@ do_control(const char *const *argv)
 }
 
 int
-do_extract(const char *const *argv)
+cmd_extract(const char *const *argv)
 {
 	const char *debar, *dir;
 	enum dpkg_tar_options options = DPKG_TAR_EXTRACT | DPKG_TAR_PERMS;
@@ -489,16 +489,16 @@ do_extract(const char *const *argv)
 }
 
 int
-do_vextract(const char *const *argv)
+cmd_vextract(const char *const *argv)
 {
 	/* XXX: Backward compatibility. */
 	opt_verbose = 1;
 
-	return do_extract(argv);
+	return cmd_extract(argv);
 }
 
 int
-do_raw_extract(const char *const *argv)
+cmd_raw_extract(const char *const *argv)
 {
 	enum dpkg_tar_options data_options;
 	const char *debar, *dir;

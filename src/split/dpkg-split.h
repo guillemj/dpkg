@@ -25,12 +25,12 @@
 #include <dpkg/ar.h>
 #include <dpkg/deb-version.h>
 
-action_func do_split;
-action_func do_join;
-action_func do_info;
-action_func do_auto;
-action_func do_queue;
-action_func do_discard;
+action_func cmd_split;
+action_func cmd_join;
+action_func cmd_info;
+action_func cmd_auto;
+action_func cmd_queue;
+action_func cmd_discard;
 
 struct partinfo {
 	struct deb_version fmtversion;

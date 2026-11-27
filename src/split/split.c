@@ -215,7 +215,7 @@ mksplit(const char *file_src, const char *prefix, off_t maxpartsize)
 }
 
 int
-do_split(const char *const *argv)
+cmd_split(const char *const *argv)
 {
 	const char *sourcefile, *prefix;
 

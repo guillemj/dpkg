@@ -26,17 +26,17 @@
 
 #include <dpkg/deb-version.h>
 
-action_func do_build;
-action_func do_contents;
-action_func do_control;
-action_func do_showinfo;
-action_func do_info;
-action_func do_field;
-action_func do_extract;
-action_func do_vextract;
-action_func do_raw_extract;
-action_func do_ctrltarfile;
-action_func do_fsystarfile;
+action_func cmd_build;
+action_func cmd_contents;
+action_func cmd_control;
+action_func cmd_showinfo;
+action_func cmd_info;
+action_func cmd_field;
+action_func cmd_extract;
+action_func cmd_vextract;
+action_func cmd_raw_extract;
+action_func cmd_ctrltarfile;
+action_func cmd_fsystarfile;
 
 extern int opt_verbose;
 extern int opt_root_owner_group;

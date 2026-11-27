@@ -213,7 +213,7 @@ depot_clean_parts(struct partinfo **partlist, struct partinfo *refi,
 }
 
 int
-do_auto(const char *const *argv)
+cmd_auto(const char *const *argv)
 {
 	const char *partfile;
 	struct partinfo *refi, **partlist, *otherthispart;
@@ -284,7 +284,7 @@ do_auto(const char *const *argv)
 }
 
 int
-do_queue(const char *const *argv)
+cmd_queue(const char *const *argv)
 {
 	struct partqueue *queue;
 	struct partqueue *pq;
@@ -400,7 +400,7 @@ discard_parts(struct partqueue *queue, enum discard_which which,
 }
 
 int
-do_discard(const char *const *argv)
+cmd_discard(const char *const *argv)
 {
 	struct partqueue *queue;
 

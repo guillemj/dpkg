@@ -290,7 +290,7 @@ print_info(const struct partinfo *pi)
 }
 
 int
-do_info(const char *const *argv)
+cmd_info(const char *const *argv)
 {
 	const char *thisarg;
 

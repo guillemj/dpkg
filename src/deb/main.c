@@ -323,17 +323,17 @@ set_threads_max(const struct cmdinfo *cip, const char *value)
 }
 
 static const struct cmdinfo cmdinfos[] = {
-	ACTION("build",         'b', 0, do_build),
-	ACTION("contents",      'c', 0, do_contents),
-	ACTION("control",       'e', 0, do_control),
-	ACTION("info",          'I', 0, do_info),
-	ACTION("field",         'f', 0, do_field),
-	ACTION("extract",       'x', 0, do_extract),
-	ACTION("vextract",      'X', 0, do_vextract),
-	ACTION("raw-extract",   'R', 0, do_raw_extract),
-	ACTION("ctrl-tarfile",  0,   0, do_ctrltarfile),
-	ACTION("fsys-tarfile",  0,   0, do_fsystarfile),
-	ACTION("show",          'W', 0, do_showinfo),
+	ACTION("build",         'b', 0, cmd_build),
+	ACTION("contents",      'c', 0, cmd_contents),
+	ACTION("control",       'e', 0, cmd_control),
+	ACTION("info",          'I', 0, cmd_info),
+	ACTION("field",         'f', 0, cmd_field),
+	ACTION("extract",       'x', 0, cmd_extract),
+	ACTION("vextract",      'X', 0, cmd_vextract),
+	ACTION("raw-extract",   'R', 0, cmd_raw_extract),
+	ACTION("ctrl-tarfile",  0,   0, cmd_ctrltarfile),
+	ACTION("fsys-tarfile",  0,   0, cmd_fsystarfile),
+	ACTION("show",          'W', 0, cmd_showinfo),
 	ACTION("help",          '?', 0, usage),
 	ACTION("version",       0,   0, print_version),
 

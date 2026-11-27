@@ -191,7 +191,7 @@ static const struct trigdefmeths tdm_add = {
 };
 
 static int
-do_trigger(const char *const *argv)
+cmd_trigger(const char *const *argv)
 {
 	const char *badname;
 	enum trigdef_update_flags tduf;
@@ -228,7 +228,7 @@ do_trigger(const char *const *argv)
 }
 
 static int
-do_check(const char *const *argv)
+cmd_check(const char *const *argv)
 {
 	enum trigdef_update_status uf;
 
@@ -252,10 +252,10 @@ do_check(const char *const *argv)
 }
 
 static const struct cmdinfo cmdinfo_trigger =
-	ACTION("trigger",          0,  0, do_trigger);
+	ACTION("trigger",          0,  0, cmd_trigger);
 
 static const struct cmdinfo cmdinfos[] = {
-	ACTION("check-supported",  0,  0, do_check),
+	ACTION("check-supported",  0,  0, cmd_check),
 	ACTION("help",            '?', 0, usage),
 	ACTION("version",          0,  0, print_version),
 

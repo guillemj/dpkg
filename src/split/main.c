@@ -184,12 +184,12 @@ set_part_size(const struct cmdinfo *cip, const char *value)
 }
 
 static const struct cmdinfo cmdinfos[] = {
-	ACTION("split",   's',  0,  do_split),
-	ACTION("join",    'j',  0,  do_join),
-	ACTION("info",    'I',  0,  do_info),
-	ACTION("auto",    'a',  0,  do_auto),
-	ACTION("listq",   'l',  0,  do_queue),
-	ACTION("discard", 'd',  0,  do_discard),
+	ACTION("split",   's',  0,  cmd_split),
+	ACTION("join",    'j',  0,  cmd_join),
+	ACTION("info",    'I',  0,  cmd_info),
+	ACTION("auto",    'a',  0,  cmd_auto),
+	ACTION("listq",   'l',  0,  cmd_queue),
+	ACTION("discard", 'd',  0,  cmd_discard),
 	ACTION("help",    '?',  0,  usage),
 	ACTION("version",  0,   0,  print_version),
 

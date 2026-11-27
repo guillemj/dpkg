@@ -346,7 +346,7 @@ info_field(const char *debar, const char *dir, const char *const *fields,
 }
 
 int
-do_showinfo(const char *const *argv)
+cmd_showinfo(const char *const *argv)
 {
 	const char *debar, *dir;
 	char *controlfile;
@@ -370,7 +370,7 @@ do_showinfo(const char *const *argv)
 }
 
 int
-do_info(const char *const *argv)
+cmd_info(const char *const *argv)
 {
 	const char *debar, *dir;
 
@@ -386,7 +386,7 @@ do_info(const char *const *argv)
 }
 
 int
-do_field(const char *const *argv)
+cmd_field(const char *const *argv)
 {
 	const char *debar, *dir;
 
@@ -405,7 +405,7 @@ do_field(const char *const *argv)
 }
 
 int
-do_contents(const char *const *argv)
+cmd_contents(const char *const *argv)
 {
 	const char *debar = *argv++;
 
