@@ -9,6 +9,7 @@ man_MANS = \
 	deb-changes.5 \
 	deb-conffiles.5 \
 	deb-control.5 \
+	deb-dependency.7 \
 	deb-email.7 \
 	deb-extra-override.5 \
 	deb-md5sums.5 \
@@ -98,6 +99,7 @@ EXTRA_DIST += \
 	deb-changes.pod \
 	deb-conffiles.pod \
 	deb-control.pod \
+	deb-dependency.pod \
 	deb-email.pod \
 	deb-extra-override.pod \
 	deb-md5sums.pod \

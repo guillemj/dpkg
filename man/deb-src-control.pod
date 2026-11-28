@@ -247,6 +247,8 @@ including it in both B<Build-Depends-Arch> and B<Build-Depends-Indep>,
 because the dependency also needs to be satisfied when building the source
 package.
 
+See L<deb-dependency(7)> for a description of its syntax.
+
 =item B<Build-Depends-Arch:> I<package-list>
 
 Same as B<Build-Depends>, but they are only needed when building the
@@ -257,12 +259,16 @@ Supported since dpkg 1.16.4;
 to build with older dpkg versions, B<Build-Depends> should
 be used instead.
 
+See L<deb-dependency(7)> for a description of its syntax.
+
 =item B<Build-Depends-Indep:> I<package-list>
 
 Same as B<Build-Depends>, but they are only needed when building the
 architecture independent packages.
 The B<Build-Depends> are also
 installed in this case.
+
+See L<deb-dependency(7)> for a description of its syntax.
 
 =item B<Build-Conflicts:> I<package-list>
 
@@ -273,6 +279,8 @@ it in both B<Build-Conflicts-Arch> and
 B<Build-Conflicts-Indep>, with the additional effect of being
 used for source-only builds.
 
+See L<deb-dependency(7)> for a description of its syntax.
+
 =item B<Build-Conflicts-Arch:> I<package-list>
 
 Same as B<Build-Conflicts>, but only when building the architecture
@@ -282,86 +290,16 @@ Supported since dpkg 1.16.4;
 to build with older dpkg versions, B<Build-Conflicts> should
 be used instead.
 
+See L<deb-dependency(7)> for a description of its syntax.
+
 =item B<Build-Conflicts-Indep:> I<package-list>
 
 Same as B<Build-Conflicts>, but only when building the architecture
 independent packages.
 
+See L<deb-dependency(7)> for a description of its syntax.
+
 =back
-
-The syntax of the
-B<Build-Depends>,
-B<Build-Depends-Arch>
-and
-B<Build-Depends-Indep>
-fields is a list of groups of alternative packages.
-Each group is a list of packages separated by vertical bar (or “pipe”)
-symbols, ‘B<|>’.
-The groups are separated by commas ‘B<,>’, and can end with a
-trailing comma that will be eliminated when generating the fields
-for L<deb-control(5)> (since dpkg 1.10.14).
-Commas are to be read as “AND”, and pipes as “OR”, with pipes
-binding more tightly.
-Each package name is optionally followed by an architecture qualifier
-appended after a colon ‘B<:>’,
-optionally followed by a version number specification in parentheses
-‘B<(>’ and ‘B<)>’, an
-architecture specification in square brackets ‘B<[>’ and ‘B<]>’,
-and a restriction formula
-consisting of one or more lists of profile names in angle brackets
-‘B<E<lt>>’ and ‘B<E<gt>>’.
-
-The syntax of the
-B<Build-Conflicts>,
-B<Build-Conflicts-Arch>
-and
-B<Build-Conflicts-Indep>
-fields is a list of comma-separated package names, where the comma is read
-as an “AND”, and where the list can end with a trailing comma that will
-be eliminated when generating the fields for L<deb-control(5)>
-(since dpkg 1.10.14).
-Specifying alternative packages using a “pipe” is not supported.
-Each package name is optionally followed by a version number specification in
-parentheses, an architecture specification in square brackets, and a
-restriction formula consisting of one or more lists of profile names in
-angle brackets.
-
-An architecture qualifier name can be a real Debian architecture name
-(since dpkg 1.16.5), B<any> (since dpkg 1.16.2) or B<native>
-(since dpkg 1.16.5).
-If omitted, the default for B<Build-Depends> fields is the current host
-architecture, the default for B<Build-Conflicts> fields is B<any>.
-A real Debian architecture name will match exactly that architecture for
-that package name, B<any> will match any architecture for that package
-name if the package is marked with B<Multi-Arch: allowed>, and
-B<native> will match the current build architecture if the package
-is not marked with B<Multi-Arch: foreign>.
-
-A version number may start with a ‘B<E<gt>E<gt>>’, in which case any
-later version will match, and may specify or omit the Debian packaging
-revision (separated by a hyphen).
-Accepted version relationships are ‘B<E<gt>E<gt>>’ for greater than,
-‘B<E<lt>E<lt>>’ for less than, ‘B<E<gt>=>’ for greater than or
-equal to, ‘B<E<lt>=>’ for less than or equal to, and ‘B<=>’
-for equal to.
-
-An architecture specification consists of one or more architecture names,
-separated by whitespace.
-Exclamation marks (B<!>) may be prepended to each of the names,
-meaning “NOT”.
-
-A restriction formula consists of one or more restriction lists,
-separated by whitespace.
-Each restriction list is enclosed in angle brackets (B<E<lt>> and B<E<gt>>).
-Items in the restriction list are build profile names,
-separated by whitespace
-and can be prefixed with an exclamation mark (B<!>),
-meaning “NOT”.
-A restriction formula represents a disjunctive normal form expression,
-that is whitespace inside enclosed angle brackets is read as “AND”,
-and whitespace between enclosing angle brackets is read as “OR“,
-where “B<E<lt>>foo barB<E<gt>> B<E<lt>>!quux bazB<E<gt>>” would be
-read as “B<E<lt>>foo AND barB<E<gt>> OR B<E<lt>>NOT quux AND bazB<E<gt>>”.
 
 Note that dependencies on packages in the
 B<build-essential>
@@ -486,7 +424,7 @@ Overrides the value from the same field in the source package stanza.
 These fields declare relationships between packages.
 They are discussed in
 the
-L<deb-control(5)>
+L<deb-dependency(7)>
 manual page.
 When these fields are found in I<debian/control> they can also end with
 a trailing comma (since dpkg 1.10.14), have architecture specifications and
@@ -621,4 +559,5 @@ L<deb822(5)>,
 L<deb-control(5)>,
 L<deb-email(7)>,
 L<deb-version(7)>,
+L<deb-dependency(7)>,
 L<dpkg-source(1)>

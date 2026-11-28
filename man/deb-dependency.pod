@@ -1,0 +1,219 @@
+# dpkg manual page - deb-dependency(7)
+#
+# Copyright © 2010 Oxan van Leeuwen <oxan@oxanvanleeuwen.nl>
+# Copyright © 2011 Raphaël Hertzog <hertzog@debian.org>
+# Copyright © 2011-2026 Guillem Jover <guillem@debian.org>
+#
+# This is free software; you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation; either version 2 of the License, or
+# (at your option) any later version.
+#
+# This is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+=encoding utf8
+
+=head1 NAME
+
+deb-dependency - Debian package dependency syntax
+
+=head1 SYNOPSIS
+
+B<debian/control>, B<DEBIAN/control>
+
+=head1 DESCRIPTION
+
+The various dependency fields declare package relationships that need to
+be satisfied, in a range of strength, during the source package building
+or binary package installation.
+
+=head1 SYNTAX
+
+The general syntax of dependencies is:
+
+Z<>
+  I<packade-dependency> [B<|> I<package-dependency>]...[B<,> ...]
+
+Which is a list of groups of alternative packages.
+Each group is a list of packages separated by vertical bar (or “pipe”)
+symbols, ‘B<|>’.
+The groups are separated by commas ‘B<,>’, and can end with a trailing comma
+that will be eliminated when generating the fields for L<deb-control(5)>
+(since dpkg 1.10.14).
+
+A I<package-depedency> has the following general syntax:
+
+Z<>
+  I<package>[B<:>I<arch-qual>] [B<(>I<op> I<version>B<)>] [B<[>I<arch>...B<]>] [B<E<lt>>I<restriction>B<E<gt>>...]
+
+Each package name is optionally followed by an architecture qualifier
+appended after a colon ‘B<:>’,
+optionally followed by a version number specification enclosed in
+parentheses ‘B<(>’ and ‘B<)>’,
+an architecture specification in square brackets ‘B<[>’ and ‘B<]>’,
+and a restriction formula consisting of one or more lists of profile
+names in angle brackets ‘B<E<lt>>’ and ‘B<E<gt>>’.
+
+An architecture qualifier name can be
+a real Debian architecture name (since dpkg 1.16.5),
+B<any> (since dpkg 1.16.2) or
+B<native> (since dpkg 1.16.5) but only for build-time dependencies.
+A real Debian architecture name will match exactly that architecture for
+that package name,
+B<any> will match any architecture for that package name if the package
+is marked with B<Multi-Arch: allowed>,
+and B<native> will match the current build architecture if the package
+is not marked with B<Multi-Arch: foreign>.
+
+A version number specification may start with a ‘B<E<gt>E<gt>>’,
+in which case any later version will match,
+and may specify or omit the Debian packaging revision (separated by a hyphen).
+Accepted version relationships are
+‘B<E<gt>E<gt>>’ for greater than,
+‘B<E<lt>E<lt>>’ for less than,
+‘B<E<gt>=>’ for greater than or equal to,
+‘B<E<lt>=>’ for less than or equal to, and
+‘B<=>’ for equal to.
+
+An architecture specification consists of one or more architecture names,
+separated by whitespace.
+Exclamation marks (B<!>) may be prepended to each of the names,
+meaning “NOT”.
+
+A restriction formula consists of one or more restriction lists,
+separated by whitespace.
+Each restriction list is enclosed in angle brackets (B<E<lt>> and B<E<gt>>).
+Items in the restriction list are build profile names,
+separated by whitespace
+and can be prefixed with an exclamation mark (B<!>),
+meaning “NOT”.
+A restriction formula represents a disjunctive normal form expression,
+that is whitespace inside enclosed angle brackets is read as “AND”,
+and whitespace between enclosing angle brackets is read as “OR“,
+where “B<E<lt>>foo barB<E<gt>> B<E<lt>>!quux bazB<E<gt>>” would be
+read as “B<E<lt>>foo AND barB<E<gt>> OR B<E<lt>>NOT quux AND bazB<E<gt>>”.
+
+=head2 Build dependencies
+
+The syntax of the
+B<Build-Depends>,
+B<Build-Depends-Arch> and
+B<Build-Depends-Indep>
+fields is a list of groups of alternative package names.
+
+Commas are to be read as “AND”, and pipes as “OR”,
+with pipes binding more tightly.
+
+If the architecture qualifier is omitted,
+the default is the current host architecture.
+
+=head2 Build conflicts
+
+The syntax of the
+B<Build-Conflicts>,
+B<Build-Conflicts-Arch> and
+B<Build-Conflicts-Indep>
+fields is a list of package names.
+
+Specifying alternative packages using a “pipe” is not supported.
+
+Commas are read as an “AND”.
+
+If the architecture qualifier is omitted,
+the default is B<any>.
+
+=head2 Run-time dependencies
+
+The syntax of the
+B<Depends>,
+B<Pre-Depends>,
+B<Recommends>,
+B<Suggests> and
+B<Enhances>
+fields is a list of groups of alternative package names.
+
+Commas are to be read as “AND”, and pipes as “OR”,
+with pipes binding more tightly.
+
+If the architecture qualifier is omitted,
+the default is the current binary package architecture.
+
+=head2 Run-time conflicts
+
+The syntax of the
+B<Breaks>,
+B<Conflicts> and
+B<Replaces>
+fields is a list of package names.
+
+In the B<Breaks> and B<Conflicts> fields, the comma should be read as “OR”.
+In the B<Replaces> fields, the comma should be read as “AND”.
+
+If the architecture qualifier is omitted,
+the default is B<any> instead of the binary package architecture.
+
+=head2 Run-time virtual dependencies
+
+The syntax of the
+B<Provides>
+field is a list of virtual or real package names.
+
+If the architecture qualifier is omitted,
+the default is the current binary package architecture.
+
+An optional exact (B<=>) version can be given (since dpkg 1.17.11).
+
+=head2 Run-time artifact tracking
+
+The syntax of
+B<Built-Using> and
+B<Static-Built-Using>
+fields is a list of source package names.
+
+Specifying alternative packages using a “pipe” is not supported.
+
+Commas are read as an “AND”.
+
+An exact (B<=>) version must be given.
+
+=head1 EXAMPLE
+
+ Build-Depends:
+  debhelper-compat (= 13),
+  pkgconf,
+  libselinux1-dev (>= 1.28-4) [!linux-any],
+
+ Depends:
+  dpkg (>= 1.14.6),
+  perl5,
+  perl-modules,
+  cpio (>= 2.4.2-2),
+  bzip2,
+  lzma,
+  patch (>= 2.2-1),
+  make,
+  binutils,
+  libtimedate-perl,
+ Recommends:
+  gcc | c-compiler,
+  build-essential,
+ Suggests:
+  sq,
+  debian-keyring,
+ Conflicts:
+  dpkg-cross (<< 2.0.0),
+  devscripts (<< 2.10.26),
+ Replaces:
+  manpages-pl (<= 20051117-1)
+
+=head1 SEE ALSO
+
+L<deb-src-control(5)>,
+L<deb-control(5)>,
+L<deb-version(7)>.
