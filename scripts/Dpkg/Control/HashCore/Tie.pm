@@ -123,24 +123,17 @@ sub FIRSTKEY {
     my $self = shift;
     my $parent = $self->[1];
 
-    foreach my $key (@{$parent->{in_order}}) {
-        return $key if exists $self->[0]->{lc $key};
-    }
+    my $x = scalar keys @{$parent->{in_order}};
+    my ($idx, $key) = each @{$parent->{in_order}};
+    return $key;
 }
 
 sub NEXTKEY {
     my ($self, $prev) = @_;
     my $parent = $self->[1];
-    my $found = 0;
 
-    foreach my $key (@{$parent->{in_order}}) {
-        if ($found) {
-            return $key if exists $self->[0]->{lc $key};
-        } else {
-            $found = 1 if $key eq $prev;
-        }
-    }
-    return;
+    my ($idx, $key) = each @{$parent->{in_order}};
+    return $key;
 }
 
 =back
