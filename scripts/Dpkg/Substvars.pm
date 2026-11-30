@@ -46,12 +46,20 @@ use parent qw(Dpkg::Interface::Storable);
 my $maxsubsts = 50;
 
 use constant {
+    # Variable has been used, do not warn.
     SUBSTVAR_ATTR_USED => 1,
+    # Variable is automatic (built-in), do not warn if unused and do not save
+    # to files.
     SUBSTVAR_ATTR_AUTO => 2,
+    # Variable is ancient, emit deprecation warning.
     SUBSTVAR_ATTR_AGED => 4,
+    # Variable is optional, do not warn if unused.
     SUBSTVAR_ATTR_OPT  => 8,
+    # Variable has deep recursive usage, error out.
     SUBSTVAR_ATTR_DEEP => 16,
+    # Variable is required, error if unused.
     SUBSTVAR_ATTR_REQ  => 32,
+    # Variable is implicit, instantiate into fields if those do not exist.
     SUBSTVAR_ATTR_IMPL => 64,
 };
 
