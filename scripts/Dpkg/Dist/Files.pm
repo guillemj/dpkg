@@ -47,8 +47,8 @@ sub new {
         options => [],
         files => {},
     };
-    foreach my $opt (keys %opts) {
-        $self->{$opt} = $opts{$opt};
+    foreach my ($opt, $value) (%opts) {
+        $self->{$opt} = $value;
     }
     bless $self, $class;
 
@@ -173,9 +173,7 @@ sub filter {
     my $remove = $opts{remove} // sub { 0 };
     my $keep = $opts{keep} // sub { 1 };
 
-    foreach my $filename (keys %{$self->{files}}) {
-        my $file = $self->{files}->{$filename};
-
+    foreach my ($filename, $file) (%{$self->{files}}) {
         if (not $keep->($file) or $remove->($file)) {
             delete $self->{files}->{$filename};
         }

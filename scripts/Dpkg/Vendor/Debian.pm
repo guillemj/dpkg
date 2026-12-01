@@ -422,14 +422,14 @@ sub set_build_features {
 
     # Set used features to their builtin setting if unset.
     foreach my $area (sort keys %builtin_feature) {
-        while (my ($feature, $enabled) = each %{$builtin_feature{$area}}) {
+        foreach my ($feature, $enabled) (%{$builtin_feature{$area}}) {
             $flags->set_builtin($area, $feature, $enabled);
         }
     }
 
     # Store the feature usage.
     foreach my $area (sort keys %use_feature) {
-        while (my ($feature, $enabled) = each %{$use_feature{$area}}) {
+        foreach my ($feature, $enabled) (%{$use_feature{$area}}) {
             $flags->set_feature($area, $feature, $enabled);
         }
     }

@@ -337,8 +337,7 @@ if (! $is_backport && defined $prev_changelog &&
 
 # Scan control info of source package.
 my $src_fields = $control->get_source();
-foreach my $f (keys %{$src_fields}) {
-    my $v = $src_fields->{$f};
+foreach my ($f, $v) (%{$src_fields}) {
     if ($f eq 'Source') {
         set_source_name($v);
     } elsif (any { $f eq $_ } qw(Section Priority)) {
@@ -495,9 +494,7 @@ foreach my $pkg ($control->get_packages()) {
     # List of files for this binary package.
     my @files = @{$pkg2file{$p}};
 
-    foreach my $f (keys %{$pkg}) {
-        my $v = $pkg->{$f};
-
+    foreach my ($f, $v) (%{$pkg}) {
         if ($f eq 'Section') {
             $file2ctrlfield{$_}{$f} = $v foreach @files;
         } elsif ($f eq 'Priority') {
@@ -519,8 +516,7 @@ foreach my $pkg ($control->get_packages()) {
 }
 
 # Scan fields of dpkg-parsechangelog.
-foreach my $f (keys %{$changelog}) {
-    my $v = $changelog->{$f};
+foreach my ($f, $v) (%{$changelog}) {
     if ($f eq 'Source') {
         set_source_name($v);
     } elsif ($f eq 'Maintainer') {

@@ -508,8 +508,7 @@ sub _generate_patch {
     $tar->extract($tmpdir);
 
     # Extract additional orig tarballs.
-    foreach my $subdir (keys %addonfile) {
-        my $file = $addonfile{$subdir};
+    foreach my ($subdir, $file) (%addonfile) {
         $tar = Dpkg::Source::Archive->new(filename => $file);
         $tar->extract("$tmpdir/$subdir");
     }

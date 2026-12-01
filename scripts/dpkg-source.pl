@@ -306,9 +306,7 @@ if ($options{opmode} =~ /^(build|print-format|(before|after)-build|commit)$/) {
     my $src_fields = $control->get_source();
     error(g_('%s does not contain any information about the source package'),
           $controlfile) unless defined $src_fields;
-    foreach my $f (keys %{$src_fields}) {
-        my $v = $src_fields->{$f};
-
+    foreach my ($f, $v) (%{$src_fields}) {
         if ($f eq 'Source') {
             set_source_name($v);
             $fields->{$f} = $v;
@@ -386,9 +384,7 @@ if ($options{opmode} =~ /^(build|print-format|(before|after)-build|commit)$/) {
         push @pkglist, $pkg_summary;
 
         push @binarypackages, $p;
-        foreach my $f (keys %{$pkg}) {
-            my $v = $pkg->{$f};
-
+        foreach my ($f, $v) (%{$pkg}) {
             if ($f eq 'Architecture') {
                 # Gather all binary architectures in one set. 'any' and 'all'
                 # are special-cased as they need to be the only ones in the
@@ -443,9 +439,7 @@ if ($options{opmode} =~ /^(build|print-format|(before|after)-build|commit)$/) {
     set_testsuite_fields($fields, @binarypackages);
 
     # Scan fields of dpkg-parsechangelog.
-    foreach my $f (keys %{$changelog}) {
-        my $v = $changelog->{$f};
-
+    foreach my ($f, $v) (%{$changelog}) {
         if ($f eq 'Source') {
             set_source_name($v);
             $fields->{$f} = $v;

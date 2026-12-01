@@ -321,20 +321,20 @@ sub get_keys {
     my @selected = @{$self->{order}};
 
     # Search criteria.
-    foreach my $s_crit (keys %crit) {
-        if (ref($crit{$s_crit}) eq 'Regexp') {
+    foreach my ($s_crit, $match) (%crit) {
+        if (ref($match) eq 'Regexp') {
             @selected = grep {
                 exists $self->{items}{$_}{$s_crit} and
-                       $self->{items}{$_}{$s_crit} =~ $crit{$s_crit}
+                       $self->{items}{$_}{$s_crit} =~ $match
             } @selected;
-        } elsif (ref($crit{$s_crit}) eq 'CODE') {
+        } elsif (ref($match) eq 'CODE') {
             @selected = grep {
-                $crit{$s_crit}->($self->{items}{$_}{$s_crit});
+                $match->($self->{items}{$_}{$s_crit});
             } @selected;
         } else {
             @selected = grep {
                 exists $self->{items}{$_}{$s_crit} and
-                       $self->{items}{$_}{$s_crit} eq $crit{$s_crit}
+                       $self->{items}{$_}{$s_crit} eq $match
             } @selected;
         }
     }

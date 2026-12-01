@@ -81,12 +81,12 @@ sub cmd_get_vars {
 
 my %arch = cmd_get_vars($ENV{PERL}, "$srcdir/dpkg-architecture.pl", '-f');
 
-while (my ($k, $v) = each %arch) {
+foreach my ($k, $v) (%arch) {
     delete $ENV{$k};
     $ENV{"TEST_$k"} = $v;
 }
 test_makefile('architecture.mk', 'without envvars');
-while (my ($k, $v) = each %arch) {
+foreach my ($k, $v) (%arch) {
     $ENV{$k} = $v;
 }
 test_makefile('architecture.mk', 'with envvars');
@@ -101,7 +101,7 @@ delete $ENV{TEST_DEB_BUILD_OPTION_PARALLEL};
 
 my %buildflag = cmd_get_vars($ENV{PERL}, "$srcdir/dpkg-buildflags.pl");
 
-while (my ($var, $flags) = each %buildflag) {
+foreach my ($var, $flags) (%buildflag) {
     delete $ENV{$var};
     $ENV{"TEST_$var"} = $flags;
 }
@@ -126,7 +126,7 @@ my %buildtools = (
     PKG_CONFIG => 'pkgconf',
 );
 
-while (my ($var, $tool) = each %buildtools) {
+foreach my ($var, $tool) (%buildtools) {
     delete $ENV{$var};
     $ENV{"TEST_$var"} = "$ENV{DEB_HOST_GNU_TYPE}-$tool";
     delete $ENV{"${var}_FOR_BUILD"};

@@ -243,13 +243,13 @@ $substvars->set_msg_prefix(sprintf(g_('package %s: '), $pkg->{Package}));
 
 # Scan source package.
 my $src_fields = $control->get_source();
-foreach my $f (keys %{$src_fields}) {
+foreach my ($f, $v) (%{$src_fields}) {
     if ($f eq 'Source') {
-        set_source_name($src_fields->{$f});
+        set_source_name($v);
     } elsif ($f eq 'Description') {
         # Description in binary packages is not inherited, do not copy this
         # field, only initialize the description substvars.
-        $substvars->set_desc_substvars($src_fields->{$f});
+        $substvars->set_desc_substvars($v);
     } else {
         field_transfer_single($src_fields, $fields, $f);
     }
@@ -257,9 +257,7 @@ foreach my $f (keys %{$src_fields}) {
 $substvars->set_field_substvars($src_fields, 'S');
 
 # Scan binary package.
-foreach my $f (keys %{$pkg}) {
-    my $v = $pkg->{$f};
-
+foreach my ($f, $v) (%{$pkg}) {
     if (field_get_dep_type($f)) {
         # Delay the parsing until later.
     } elsif ($f eq 'Architecture') {
@@ -283,9 +281,7 @@ foreach my $f (keys %{$pkg}) {
 }
 
 # Scan fields of dpkg-parsechangelog.
-foreach my $f (keys %{$changelog}) {
-    my $v = $changelog->{$f};
-
+foreach my ($f, $v) (%{$changelog}) {
     if ($f eq 'Source') {
         set_source_name($v);
     } elsif ($f eq 'Version') {

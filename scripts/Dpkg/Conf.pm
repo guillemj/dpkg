@@ -70,8 +70,8 @@ sub new {
         options => [],
         allow_short => 0,
     };
-    foreach my $opt (keys %opts) {
-        $self->{$opt} = $opts{$opt};
+    foreach my ($opt, $value) (%opts) {
+        $self->{$opt} = $value;
     }
     bless $self, $class;
 
