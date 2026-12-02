@@ -135,7 +135,7 @@ sub new {
     $$self->{fields} = Dpkg::Control::HashCore::Tie->new($self);
 
     # Options set by the user override default values.
-    $$self->{$_} = $opts{$_} foreach keys %opts;
+    $self->set_options(%opts);
 
     return $self;
 }

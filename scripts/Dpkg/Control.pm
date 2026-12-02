@@ -335,7 +335,7 @@ sub set_options {
     $self->set_type($opts{type});
 
     # Options set by the user override default values.
-    $$self->{$_} = $opts{$_} foreach keys %opts;
+    $self->SUPER::set_options(%opts);
 }
 
 =back
