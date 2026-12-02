@@ -75,6 +75,7 @@ my %options = (
     no_check => 0,
     no_overwrite_dir => 1,
     use_vendor_certs => 1,
+    pre_unpack_checks => 1,
     require_valid_signature => 0,
     require_strong_checksums => 0,
     certs => [],
@@ -550,18 +551,6 @@ if ($options{opmode} =~ /^(build|print-format|(before|after)-build|commit)$/) {
         if (-e $newdirectory) {
             error(g_('unpack target exists: %s'), $newdirectory);
         }
-    }
-
-    # Various checks before unpacking.
-    unless ($options{no_check}) {
-        if ($srcpkg->is_signed()) {
-            $srcpkg->check_signature();
-        } elsif ($options{require_valid_signature}) {
-            error(g_('%s does not contain a valid OpenPGP signature'), $dsc);
-        } else {
-            warning(g_('extracting unsigned source package (%s)'), $dsc);
-        }
-        $srcpkg->check_checksums();
     }
 
     # Unpack the source package (delegated to Dpkg::Source::Package::*).

@@ -207,6 +207,13 @@ verification.
 If set to 0, the check_signature() method will not use vendor specific
 keyrings, only user supplied ones.
 
+=item B<pre_unpack_checks>
+
+If set to 1, the extract() method will check the signatures and checksums
+for the source package if appropriate.
+
+Defaults to 0.
+
 =item B<require_valid_signature>
 
 If set to 1, the check_signature() method will be stricter and will error
@@ -295,6 +302,7 @@ sub init_options {
     $self->{options}{ignore_bad_version} //= 0;
     $self->{options}{certs} //= [];
     $self->{options}{use_vendor_certs} //= 1;
+    $self->{options}{pre_unpack_checks} //= 0;
     $self->{options}{require_valid_signature} //= 0;
     $self->{options}{require_strong_checksums} //= 0;
 
@@ -618,6 +626,20 @@ sub extract {
         }
     }
 
+    # Various checks before unpacking.
+    if ($self->{options}{pre_unpack_checks} && ! $self->{options}{no_check}) {
+        if ($self->is_signed()) {
+            $self->check_signature();
+        } elsif ($self->{options}{require_valid_signature}) {
+            error(g_('%s does not contain a valid OpenPGP signature'),
+                  $self->{filename});
+        } else {
+            warning(g_('extracting unsigned source package (%s)'),
+                    $self->{filename});
+        }
+        $self->check_checksums();
+    }
+
     # Copy orig tarballs.
     if ($self->{options}{copy_orig_tarballs}) {
         my $basename = $self->get_basename();
@@ -755,7 +777,7 @@ sub write_dsc {
 
 =head2 Version 2.05 (dpkg 1.23.13)
 
-New options: ignore_bad_version in new().
+New options: ignore_bad_version, pre_unpack_checks in new().
 
 =head2 Version 2.04 (dpkg 1.23.0)
 
