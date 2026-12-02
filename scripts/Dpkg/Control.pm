@@ -136,7 +136,7 @@ Deprecated alias for CTRL_REPO_PKG.
 
 =cut
 
-package Dpkg::Control 1.05;
+package Dpkg::Control 1.06;
 
 use v5.36;
 
@@ -212,9 +212,77 @@ sub new {
     return $self;
 }
 
+=item $ctrl->set_type([$type])
+
+Set the new "type", and define default values for other options. The option
+"allow_pgp" is set to 1 for CTRL_PKG_SRC and CTRL_FILE_CHANGES and to 0
+otherwise. The option "drop_empty" is set to 0 for CTRL_INFO_PKG and
+CTRL_INFO_SRC and to 1 otherwise. The option "name" is set to a textual
+description of the type of control information.
+
+The output order is also set to match the ordered list returned by
+Dpkg::Control::Fields::field_ordered_list($type).
+
+=cut
+
+sub set_type($self, $type //= CTRL_UNKNOWN)
+{
+    my $t = $type;
+    $$self->{type} = $t;
+    $$self->{allow_pgp} = ($t & (CTRL_DSC | CTRL_FILE_CHANGES | CTRL_REPO_RELEASE)) ? 1 : 0;
+    $$self->{drop_empty} = ($t & (CTRL_TMPL_SRC | CTRL_TMPL_PKG)) ?  0 : 1;
+    if ($t == CTRL_TMPL_SRC) {
+        $$self->{name} = g_('source package stanza of template control file');
+    } elsif ($t == CTRL_TMPL_PKG) {
+        $$self->{name} = g_('binary package stanza of template control file');
+    } elsif ($t == CTRL_CHANGELOG) {
+        $$self->{name} = g_('parsed version of changelog');
+    } elsif ($t == CTRL_COPYRIGHT_HEADER) {
+        $$self->{name} = g_('header stanza of copyright file');
+    } elsif ($t == CTRL_COPYRIGHT_FILES) {
+        $$self->{name} = g_('files stanza of copyright file');
+    } elsif ($t == CTRL_COPYRIGHT_HEADER) {
+        $$self->{name} = g_('license stanza of copyright file');
+    } elsif ($t == CTRL_TESTS) {
+        $$self->{name} = g_('source package tests control file');
+    } elsif ($t == CTRL_REPO_RELEASE) {
+        $$self->{name} = sprintf(g_("repository's %s file"), 'Release');
+    } elsif ($t == CTRL_REPO_SRC) {
+        $$self->{name} = sprintf(g_("stanza in repository's %s file"), 'Sources');
+    } elsif ($t == CTRL_REPO_PKG) {
+        $$self->{name} = sprintf(g_("stanza in repository's %s file"), 'Packages');
+    } elsif ($t == CTRL_DSC) {
+        $$self->{name} = g_('source package control file');
+    } elsif ($t == CTRL_DEB) {
+        $$self->{name} = g_('binary package control file');
+    } elsif ($t == CTRL_FILE_BUILDINFO) {
+        $$self->{name} = g_('build information file');
+    } elsif ($t == CTRL_FILE_CHANGES) {
+        $$self->{name} = g_('upload changes control file');
+    } elsif ($t == CTRL_FILE_VENDOR) {
+        $$self->{name} = g_('vendor file');
+    } elsif ($t == CTRL_FILE_STATUS) {
+        $$self->{name} = g_("stanza in dpkg's status file");
+    }
+    $self->set_output_order(field_ordered_list($t));
+}
+
+=item $type = $ctrl->get_type()
+
+Returns the type of control information stored. See the type parameter
+set during new().
+
+=cut
+
+sub get_type {
+    my $self = shift;
+    return $$self->{type};
+}
+
 =item $ctrl->set_options(%opts)
 
-Changes the value of one or more options.
+Changes the value of one or more options. If the "type" option is changed,
+it is used first to define default values for others options using set_type.
 
 Options:
 
@@ -263,65 +331,20 @@ to 1 otherwise.
 
 sub set_options {
     my ($self, %opts) = @_;
-    if (exists $opts{type}) {
-        my $t = $opts{type};
-        $$self->{allow_pgp} = ($t & (CTRL_DSC | CTRL_FILE_CHANGES | CTRL_REPO_RELEASE)) ? 1 : 0;
-        $$self->{drop_empty} = ($t & (CTRL_TMPL_SRC | CTRL_TMPL_PKG)) ?  0 : 1;
-        if ($t == CTRL_TMPL_SRC) {
-            $$self->{name} = g_('source package stanza of template control file');
-        } elsif ($t == CTRL_TMPL_PKG) {
-            $$self->{name} = g_('binary package stanza of template control file');
-        } elsif ($t == CTRL_CHANGELOG) {
-            $$self->{name} = g_('parsed version of changelog');
-        } elsif ($t == CTRL_COPYRIGHT_HEADER) {
-            $$self->{name} = g_('header stanza of copyright file');
-        } elsif ($t == CTRL_COPYRIGHT_FILES) {
-            $$self->{name} = g_('files stanza of copyright file');
-        } elsif ($t == CTRL_COPYRIGHT_HEADER) {
-            $$self->{name} = g_('license stanza of copyright file');
-        } elsif ($t == CTRL_TESTS) {
-            $$self->{name} = g_('source package tests control file');
-        } elsif ($t == CTRL_REPO_RELEASE) {
-            $$self->{name} = sprintf(g_("repository's %s file"), 'Release');
-        } elsif ($t == CTRL_REPO_SRC) {
-            $$self->{name} = sprintf(g_("stanza in repository's %s file"), 'Sources');
-        } elsif ($t == CTRL_REPO_PKG) {
-            $$self->{name} = sprintf(g_("stanza in repository's %s file"), 'Packages');
-        } elsif ($t == CTRL_DSC) {
-            $$self->{name} = g_('source package control file');
-        } elsif ($t == CTRL_DEB) {
-            $$self->{name} = g_('binary package control file');
-        } elsif ($t == CTRL_FILE_BUILDINFO) {
-            $$self->{name} = g_('build information file');
-        } elsif ($t == CTRL_FILE_CHANGES) {
-            $$self->{name} = g_('upload changes control file');
-        } elsif ($t == CTRL_FILE_VENDOR) {
-            $$self->{name} = g_('vendor file');
-        } elsif ($t == CTRL_FILE_STATUS) {
-            $$self->{name} = g_("stanza in dpkg's status file");
-        }
-        $self->set_output_order(field_ordered_list($opts{type}));
-    }
+
+    $self->set_type($opts{type});
 
     # Options set by the user override default values.
     $$self->{$_} = $opts{$_} foreach keys %opts;
 }
 
-=item $type = $ctrl->get_type()
-
-Returns the type of control information stored. See the type parameter
-set during new().
-
-=cut
-
-sub get_type {
-    my $self = shift;
-    return $$self->{type};
-}
-
 =back
 
 =head1 CHANGES
+
+=head2 Version 1.06 (dpkg 1.23.13)
+
+New method: Add $ctrl->set_type() split from $ctrl->set_options().
 
 =head2 Version 1.05 (dpkg 1.22.12)
 
