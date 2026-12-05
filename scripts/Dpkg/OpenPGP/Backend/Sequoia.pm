@@ -129,7 +129,7 @@ sub inline_verify
     return OPENPGP_MISSING_CMD unless ($self->{cmdv} || $self->{cmd});
     return OPENPGP_MISSING_KEYRINGS if @certs == 0;
 
-    # XXX: sqv does not support --signer-file. See:
+    # XXX: sqv >= 1.6 supports --signer-file. See:
     #   <https://gitlab.com/sequoia-pgp/sequoia-sqv/-/issues/11>.
     my $keyring_opt = $self->{cmdv} ? '--keyring' : '--signer-file';
 
@@ -173,7 +173,7 @@ sub verify
     return OPENPGP_MISSING_CMD unless ($self->{cmdv} || $self->{cmd});
     return OPENPGP_MISSING_KEYRINGS if @certs == 0;
 
-    # XXX: sqv does not support --signer-file. See:
+    # XXX: sqv >= 1.6 supports --signer-file. See:
     #   <https://gitlab.com/sequoia-pgp/sequoia-sqv/-/issues/11>.
     my $keyring_opt = $self->{cmdv} ? '--keyring' : '--signer-file';
 
