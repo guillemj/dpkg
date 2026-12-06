@@ -138,28 +138,8 @@ sub inline_verify
     push @opts, '--home=none' unless $self->{cmdv};
     push @opts, '--cleartext';
     push @opts, map { ($keyring_opt, $_) } @certs;
-    my $tmpdir;
-    if (not defined $data) {
-        # XXX: For sqv the --output option is mandatory. See:
-        #   <https://gitlab.com/sequoia-pgp/sequoia-sqv/-/issues/12>.
-        # XXX: For sqv the --output option does not accept «-» as stdout,
-        #   which we would discard at spawn() time, and would then not need
-        #   to pass /dev/null or use a temporary file. See:
-        #   <https://gitlab.com/sequoia-pgp/sequoia-sqv/-/issues/15>.
-        # XXX: We need a temporary file because we cannot pass /dev/null. See:
-        #   <https://gitlab.com/sequoia-pgp/sequoia-sq/-/issues/561> and
-        #   <https://gitlab.com/sequoia-pgp/sequoia-sqv/-/issues/13>.
-        if ($self->{cmdv}) {
-            $tmpdir = File::Temp->newdir(
-                TEMPLATE => 'dpkg-openpgp-backend-sq-verify-XXXXXX',
-                TMPDIR => 1,
-            );
-            $data = "$tmpdir/output";
-        } else {
-            $data = '-';
-        }
-    }
-    push @opts, '--output', $data;
+    # For sqv the --output option is mandatory, so we pass it for all tools.
+    push @opts, '--output', $data // '/dev/null';
 
     my $rc = $self->_sq_exec_cmdv(@opts, $inlinesigned);
     return OPENPGP_NO_SIG if $rc;
