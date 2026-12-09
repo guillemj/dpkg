@@ -55,7 +55,7 @@ DPKG_BEGIN_DECLS
  */
 struct varbuf {
 	size_t used, size;
-	char *buf;
+	char *buf DPKG_ATTR_COUNTED_BY(size);
 
 #ifdef __cplusplus
 	explicit varbuf(size_t _size = 0);

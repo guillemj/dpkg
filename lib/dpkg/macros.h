@@ -142,6 +142,14 @@
 #define DPKG_ATTR_NONSTRING
 #endif
 
+/* Supported by gcc, but only for C. While clang supports the attribute, it
+ * does not support referencing a variable declared later in a struct. */
+#if DPKG_GCC_VERSION >= 0x1000 && ! defined(__cplusplus)
+#define DPKG_ATTR_COUNTED_BY(var)	__attribute__((__counted_by__(var)))
+#else
+#define DPKG_ATTR_COUNTED_BY(var)
+#endif
+
 #if __has_attribute(__enum_extensibility__)
 #define DPKG_ATTR_ENUM_FLAGS \
 	__attribute__((__enum_extensibility__(closed),__flag_enum__))

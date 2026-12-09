@@ -34,7 +34,7 @@ DPKG_BEGIN_DECLS
  */
 
 struct strvec {
-	char **vec;
+	char **vec DPKG_ATTR_COUNTED_BY(size);
 	size_t size;
 	size_t used;
 };

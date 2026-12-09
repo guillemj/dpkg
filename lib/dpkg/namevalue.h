@@ -33,7 +33,7 @@ DPKG_BEGIN_DECLS
  */
 
 struct namevalue {
-	const char *name;
+	const char *name DPKG_ATTR_COUNTED_BY(length);
 	int value;
 	int length;
 };
