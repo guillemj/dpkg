@@ -31,7 +31,7 @@ test_trig_name_is_invalid(void)
 	test_fail(trig_name_is_invalid("") == NULL);
 	test_fail(trig_name_is_invalid("\a") == NULL);
 	test_fail(trig_name_is_invalid("\t") == NULL);
-	test_fail(trig_name_is_invalid("\200") == NULL);
+	test_fail(trig_name_is_invalid("\x80") == NULL);
 	test_fail(trig_name_is_invalid("trigger name") == NULL);
 
 	/* Test valid trigger names. */

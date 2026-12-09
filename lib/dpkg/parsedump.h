@@ -188,7 +188,7 @@ void
 parse_ensure_have_field(struct parsedb_state *ps,
                         const char **value, const char *what);
 
-#define MSDOS_EOF_CHAR '\032' /* ^Z */
+#define MSDOS_EOF_CHAR '\x1a' /* ^Z */
 
 extern const struct fieldinfo fieldinfos[];
 

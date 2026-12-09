@@ -293,7 +293,7 @@ sub is_elf {
     open(my $file_fh, '<', $file) or syserr(g_('cannot read %s'), $file);
     my ($header, $result) = ('', 0);
     if (read($file_fh, $header, 4) == 4) {
-        $result = 1 if ($header =~ /^\177ELF$/);
+        $result = 1 if ($header =~ /^\x7fELF$/);
     }
     close($file_fh);
     return $result;

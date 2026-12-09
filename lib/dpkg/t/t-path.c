@@ -147,8 +147,8 @@ test_path_quote(void)
 {
 	const char src_7_bit[] = "string with 7-bit chars only";
 	const char src_7_bit_trim[] = "string with 7-bit chars";
-	const char src_8_bit[] = "text w/ 8-bit chars: \\ \370 \300 \342 end";
-	const char src_8_bit_end[] = "text \370";
+	const char src_8_bit[] = "text 8-bit chars: \\ \xf8 \xc0 \xe2 end";
+	const char src_8_bit_end[] = "text \xf8";
 	const char src_bs_end[] = "text \\";
 	char *dst;
 	size_t len;
