@@ -157,11 +157,6 @@
 #define DPKG_ATTR_ENUM_FLAGS
 #endif
 
-#if defined(__cplusplus)
-#define DPKG_ATTR_THROW(exception)
-#define DPKG_ATTR_NOEXCEPT		noexcept
-#endif
-
 #ifdef __cplusplus
 #define DPKG_BEGIN_DECLS	extern "C" {
 #define DPKG_END_DECLS		}

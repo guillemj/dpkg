@@ -34,37 +34,37 @@
 #include <dpkg/dpkg.h>
 
 extern void *
-operator new(size_t size) DPKG_ATTR_THROW(std::bad_alloc)
+operator new(size_t size)
 {
 	return m_malloc(size);
 }
 
 extern void *
-operator new[](size_t size) DPKG_ATTR_THROW(std::bad_alloc)
+operator new[](size_t size)
 {
 	return m_malloc(size);
 }
 
 extern void
-operator delete(void *p) DPKG_ATTR_NOEXCEPT
+operator delete(void *p) noexcept
 {
 	free(p);
 }
 
 extern void
-operator delete(void *p, size_t size) DPKG_ATTR_NOEXCEPT
+operator delete(void *p, size_t size) noexcept
 {
 	free(p);
 }
 
 extern void
-operator delete[](void *a) DPKG_ATTR_NOEXCEPT
+operator delete[](void *a) noexcept
 {
 	free(a);
 }
 
 extern void
-operator delete[](void *a, size_t size) DPKG_ATTR_NOEXCEPT
+operator delete[](void *a, size_t size) noexcept
 {
 	free(a);
 }
