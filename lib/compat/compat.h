@@ -117,6 +117,19 @@ extern "C" {
 #define countof(a) (sizeof(a) / sizeof((a)[0]))
 #endif
 
+/* Defined by gcc >= 16. */
+#if LIBCOMPAT_GCC_VERSION < 0x1000
+#define LIBCOMPAT_TYPE_SIGNED(t)	(!((t)0 < (t)-1))
+#define _Minof(t) \
+	(LIBCOMPAT_TYPE_SIGNED(t) ? \
+	 ~(t)_Maxof(t) : \
+	 (t)0)
+#define _Maxof(t) \
+	(LIBCOMPAT_TYPE_SIGNED(t) ? \
+	 ((((t)1 << (sizeof(t) * 8 - 2)) - 1) * 2 + 1) : \
+	 ~(t)0)
+#endif
+
 #ifndef HAVE_MAKEDEV
 #define makedev(maj, min) ((((maj) & 0xff) << 8) | ((min) & 0xff))
 #endif

@@ -47,21 +47,10 @@
 #define TAR_MAGIC_USTAR "ustar\0" "00"
 #define TAR_MAGIC_GNU   "ustar "  " \0"
 
-#define TAR_TYPE_SIGNED(t)	(!((t)0 < (t)-1))
-
-#define TAR_TYPE_MIN(t) \
-	(TAR_TYPE_SIGNED(t) ? \
-	 ~(t)TAR_TYPE_MAX(t) : \
-	 (t)0)
-#define TAR_TYPE_MAX(t) \
-	(TAR_TYPE_SIGNED(t) ? \
-	 ((((t)1 << (sizeof(t) * 8 - 2)) - 1) * 2 + 1) : \
-	 ~(t)0)
-
 #define TAR_ATOUL(str, type) \
-	(type)tar_atoul(str, sizeof(str), TAR_TYPE_MAX(type))
+	(type)tar_atoul(str, sizeof(str), _Maxof(type))
 #define TAR_ATOSL(str, type) \
-	(type)tar_atosl(str, sizeof(str), TAR_TYPE_MIN(type), TAR_TYPE_MAX(type))
+	(type)tar_atosl(str, sizeof(str), _Minof(type), _Maxof(type))
 
 struct tar_header {
 	char name[100] DPKG_ATTR_NONSTRING;
