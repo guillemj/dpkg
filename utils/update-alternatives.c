@@ -56,8 +56,6 @@ static char *admdir = NULL;
 static const char *instdir = "";
 static size_t instdir_len;
 
-static const char *prog_path = "update-alternatives";
-
 enum action {
 	ACTION_NONE,
 	ACTION_INSTALL,
@@ -3125,8 +3123,6 @@ main(int argc, char **argv)
 	if (setvbuf(stdout, NULL, _IOLBF, 0))
 		syserr(_("cannot set line buffering for %s"),
 		       _("<standard output>"));
-
-	prog_path = argv[0];
 
 	for (i = 1; i < argc; i++) {
 		if (strstr(argv[i], "--") != argv[i]) {
